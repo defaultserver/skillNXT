@@ -341,12 +341,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const tabContents = document.querySelectorAll('.tab-content');
 
   // Function to Open Modal with Specific Course Data
-  window.openCourseModal = function(courseId) {
+  window.openCourseModal = function (courseId) {
     const data = coursesDatabase[courseId];
     if (!data) return;
 
     modalTitle.textContent = data.title;
-    
+
     // Overview Tab Content
     document.getElementById('modalOverviewText').textContent = data.overview;
     document.getElementById('modalTargetText').textContent = data.target;
@@ -360,7 +360,7 @@ document.addEventListener('DOMContentLoaded', () => {
     data.modules.forEach(mod => {
       const modEl = document.createElement('div');
       modEl.className = 'syllabus-module';
-      
+
       // Override default primary border-left dynamically based on courseId
       if (courseId === 'advance-excel') {
         modEl.style.borderLeft = '4px solid var(--clr-accent-amber)';
@@ -483,6 +483,96 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Course metadata and GTM/GA4 form submit event mapping
+  const COURSE_TRACKING_CONFIG = {
+    'digital-marketing': {
+      label: 'Digital Marketing Master Course',
+      event: 'dm_form_submit'
+    },
+    'advance-excel': {
+      label: 'Advance Excel & Data Analysis (Saturday Batch)',
+      event: 'excel_form_submit'
+    },
+    'cloud-computing': {
+      label: 'Cloud Computing Professional Course (Sunday Batch)',
+      event: 'cloud_form_submit'
+    },
+    'nism-series-5a': {
+      label: 'NISM Series 5A: Mutual Fund Distributors Certification',
+      event: 'nism_form_submit'
+    },
+    'power-bi': {
+      label: 'Microsoft Power BI & Data Analytics Certification',
+      event: 'powerbi_form_submit'
+    },
+    'python-analytics': {
+      label: 'Python for Data Analytics, Automation & OOPs',
+      event: 'python_form_submit'
+    },
+    'sap-fico': {
+      label: 'SAP FICO Master Certification Course',
+      event: 'sapfico_form_submit'
+    },
+    'sql-database': {
+      label: 'Oracle SQL 12C & Database Mastery',
+      event: 'sql_form_submit'
+    },
+    'tableau-bi': {
+      label: 'Tableau & Visual Business Intelligence',
+      event: 'tableau_form_submit'
+    }
+  };
+
+  function trackFormSubmissionAndRedirect(trackingPayload, redirectUrl) {
+    let hasRedirected = false;
+    let fallbackTimer = null;
+
+    const completeRedirect = () => {
+      if (hasRedirected) return;
+      hasRedirected = true;
+      if (fallbackTimer) {
+        clearTimeout(fallbackTimer);
+      }
+      console.log('Redirecting to:', redirectUrl);
+      window.location.href = redirectUrl;
+    };
+
+    // Detect whether a real GTM container (not the GTM-KXQK53JQ placeholder) is active
+    const hasActiveGtm = Boolean(
+      window.google_tag_manager &&
+      Object.keys(window.google_tag_manager).some(key => key.startsWith('GTM-') && key !== 'GTM-KXQK53JQ')
+    );
+
+    // Safety fallback so adblockers or slow tags never block form redirect
+    fallbackTimer = setTimeout(completeRedirect, hasActiveGtm ? 600 : 350);
+
+    // Push custom event to dataLayer for Google Tag Manager triggers
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: trackingPayload.event,
+      course_id: trackingPayload.course_id,
+      course_name: trackingPayload.course_name,
+      form_id: trackingPayload.form_id,
+      form_source: trackingPayload.form_source,
+      page_path: trackingPayload.page_path,
+      eventCallback: completeRedirect,
+      eventTimeout: 500
+    });
+
+    // Fallback: if GTM container is not active yet, send directly via gtag.js so GA4 records it
+    if (!hasActiveGtm && typeof window.gtag === 'function') {
+      window.gtag('event', trackingPayload.event, {
+        course_id: trackingPayload.course_id,
+        course_name: trackingPayload.course_name,
+        form_id: trackingPayload.form_id,
+        form_source: trackingPayload.form_source,
+        page_path: trackingPayload.page_path,
+        transport_type: 'beacon',
+        event_callback: completeRedirect
+      });
+    }
+  }
+
   function handleFormSubmission(e, formType) {
     e.preventDefault();
 
@@ -490,7 +580,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const nameInput = form.querySelector('[name="name"]');
     const phoneInput = form.querySelector('[name="phone"]');
     const courseInput = form.querySelector('[name="course"]');
-    
+
     const name = nameInput ? nameInput.value.trim() : '';
     const phone = phoneInput ? phoneInput.value.trim() : '';
     const course = courseInput ? courseInput.value.trim() : '';
@@ -517,13 +607,10 @@ document.addEventListener('DOMContentLoaded', () => {
       submitBtn.innerHTML = `<span class="spinner" style="margin-right: 0.5rem;"></span> Submitting...`;
     }
 
-    // Map course ID to human-readable title for lead records & Formspree
-    const courseNameMap = {
-      'digital-marketing': 'Digital Marketing Master Course',
-      'cloud-computing': 'Cloud Computing Professional Course (Sunday Batch)',
-      'advance-excel': 'Advance Excel & Data Analysis (Saturday Batch)'
-    };
-    const selectedCourseLabel = courseNameMap[course] || course;
+    // Map course ID to human-readable title and GTM/GA4 event name
+    const courseMeta = COURSE_TRACKING_CONFIG[course] || {};
+    const selectedCourseLabel = courseMeta.label || course;
+    const formEventName = courseMeta.event || 'course_form_submit';
 
     // Construct Formspree payload
     const formData = new FormData(form);
@@ -540,60 +627,65 @@ document.addEventListener('DOMContentLoaded', () => {
         'Accept': 'application/json'
       }
     })
-    .then(response => {
-      if (response.ok) {
-        // Save lead into local storage for demonstration / admin dashboard retrieval
-        const existingLeads = JSON.parse(localStorage.getItem('apex_institute_leads') || '[]');
-        const newLead = {
-          id: Date.now(),
-          name,
-          phone,
-          course: selectedCourseLabel,
-          preferredTime,
-          submittedAt: new Date().toISOString(),
-          source: formType
-        };
-        existingLeads.push(newLead);
-        localStorage.setItem('apex_institute_leads', JSON.stringify(existingLeads));
+      .then(response => {
+        if (response.ok) {
+          // Save lead into local storage for demonstration / admin dashboard retrieval
+          const existingLeads = JSON.parse(localStorage.getItem('apex_institute_leads') || '[]');
+          const newLead = {
+            id: Date.now(),
+            name,
+            phone,
+            course: selectedCourseLabel,
+            preferredTime,
+            submittedAt: new Date().toISOString(),
+            source: formType
+          };
+          existingLeads.push(newLead);
+          localStorage.setItem('apex_institute_leads', JSON.stringify(existingLeads));
 
-        // Save to sessionStorage for personalized greetings on the Thank You page
-        sessionStorage.setItem('last_lead_name', name);
-        sessionStorage.setItem('last_lead_course', selectedCourseLabel);
+          // Save to sessionStorage for personalized greetings on the Thank You page
+          sessionStorage.setItem('last_lead_name', name);
+          sessionStorage.setItem('last_lead_course', selectedCourseLabel);
 
-        // Reset form
-        form.reset();
+          // Reset form
+          form.reset();
 
-        // Redirect to appropriate Thank You page based on course
-        let redirectUrl;
-        const courseName = selectedCourseLabel;
-        const targetPage = (course === 'cloud-computing') ? 'thankyouCC.html' : 'thank-you.html';
-        const isInsidePagesDir = window.location.pathname.toLowerCase().includes('/pages/') || window.location.pathname.toLowerCase().includes('\\pages\\');
-        const prefix = isInsidePagesDir ? '' : 'pages/';
-        
-        redirectUrl = prefix + targetPage + '?name=' + encodeURIComponent(name) + '&course=' + encodeURIComponent(courseName);
-        
-        console.log('Redirecting to:', redirectUrl);
-        window.location.href = redirectUrl;
-      } else {
-        return response.json().then(data => {
-          throw new Error(data.error || 'Server error during submission');
-        });
-      }
-    })
-    .catch(error => {
-      console.error('Error submitting form:', error);
-      showToast('Oops! Something went wrong. Please try again or connect on WhatsApp.', 'error');
-      
-      // Restore submit button state
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalBtnContent;
-      }
-    });
+          // Redirect to appropriate Thank You page based on course
+          const courseName = selectedCourseLabel;
+          const targetPage = (course === 'cloud-computing') ? 'thankyouCC.html' : 'thank-you.html';
+          const isInsidePagesDir = window.location.pathname.toLowerCase().includes('/pages/') || window.location.pathname.toLowerCase().includes('\\pages\\');
+          const prefix = isInsidePagesDir ? '' : 'pages/';
+          const redirectUrl = prefix + targetPage + '?name=' + encodeURIComponent(name) + '&course=' + encodeURIComponent(courseName);
+
+          // Fire GTM dataLayer event (and GA4 fallback) before navigating away
+          trackFormSubmissionAndRedirect({
+            event: formEventName,
+            course_id: course,
+            course_name: selectedCourseLabel,
+            form_id: form.id || 'unknown',
+            form_source: formType,
+            page_path: window.location.pathname
+          }, redirectUrl);
+        } else {
+          return response.json().then(data => {
+            throw new Error(data.error || 'Server error during submission');
+          });
+        }
+      })
+      .catch(error => {
+        console.error('Error submitting form:', error);
+        showToast('Oops! Something went wrong. Please try again or connect on WhatsApp.', 'error');
+
+        // Restore submit button state
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnContent;
+        }
+      });
   }
 
   // Function to pre-select course in forms when clicked from course cards
-  window.selectCourseInForm = function(courseId) {
+  window.selectCourseInForm = function (courseId) {
     const courseSelects = document.querySelectorAll('select[name="course"]');
     courseSelects.forEach(sel => {
       sel.value = courseId;
@@ -641,7 +733,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ------------------------------------------------------------------------
      6. Smooth Scroll Helper
      ------------------------------------------------------------------------ */
-  window.scrollToSection = function(sectionId) {
+  window.scrollToSection = function (sectionId) {
     const target = document.getElementById(sectionId);
     if (target) {
       target.scrollIntoView({ behavior: 'smooth' });
