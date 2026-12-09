@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google Tag Manager -->
+  <script>(function (w, d, s, l, i) {
+      w[l] = w[l] || []; w[l].push({
+        'gtm.start':
+          new Date().getTime(), event: 'gtm.js'
+      }); var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-KXQK53JQ');</script>
+  <!-- End Google Tag Manager -->
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1V3LDP68EE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-1V3LDP68EE');
+  </script>
+
+  <title>From Cloud Basics to DevOps: Docker, Kubernetes &amp; Terraform Explained | SkillNXT Blog</title>
+  <meta name="description"
+    content="Beginner-friendly guide explaining what Docker containers, Kubernetes orchestration, and Terraform Infrastructure as Code do in real DevOps teams.">
+  <meta name="keywords"
+    content="Docker Kubernetes Terraform, Cloud DevOps Basics, Infrastructure as Code, Container Orchestration Guide, DevOps Course">
+  <meta name="author" content="SkillNXT">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" type="image/png" href="../Asset/Fixcon%20(1).png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../Asset/Fixcon%20(1).png">
+  <link rel="canonical" href="https://defaultserver.github.io/skillNXT/Blogs/docker-kubernetes-terraform-devops-basics.html">
+  <meta property="og:title" content="From Cloud Basics to DevOps: Understanding Docker, Kubernetes &amp; Terraform">
+  <meta property="og:description" content="A clear beginner breakdown of containers, orchestration, and Infrastructure as Code for modern Cloud &amp; DevOps roles.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://defaultserver.github.io/skillNXT/Blogs/docker-kubernetes-terraform-devops-basics.html">
+  <meta property="og:site_name" content="SkillNXT">
+  <meta property="og:image" content="https://defaultserver.github.io/skillNXT/HomeIMG/skillnxt-05-cloud-devops.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="From Cloud Basics to DevOps: Docker, Kubernetes &amp; Terraform Explained">
+  <meta name="twitter:description" content="Understand how Docker, Kubernetes, and Terraform power modern Cloud &amp; DevOps workflows.">
+  <meta name="twitter:image" content="https://defaultserver.github.io/skillNXT/HomeIMG/skillnxt-05-cloud-devops.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "headline": "From Cloud Basics to DevOps: Understanding Docker, Kubernetes & Terraform",
+        "description": "Beginner-friendly guide explaining Docker containers, Kubernetes orchestration, and Terraform Infrastructure as Code.",
+        "image": "https://defaultserver.github.io/skillNXT/HomeIMG/skillnxt-05-cloud-devops.png",
+        "author": { "@type": "Organization", "name": "SkillNXT Editorial" },
+        "publisher": { "@type": "Organization", "name": "SkillNXT", "logo": { "@type": "ImageObject", "url": "https://defaultserver.github.io/skillNXT/Asset/LOGO.png" } },
+        "datePublished": "2026-12-09",
+        "dateModified": "2026-12-09",
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://defaultserver.github.io/skillNXT/Blogs/docker-kubernetes-terraform-devops-basics.html" },
+        "articleSection": "Cloud Computing"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://defaultserver.github.io/skillNXT/" },
+          { "@type": "ListItem", "position": 2, "name": "Blogs", "item": "https://defaultserver.github.io/skillNXT/Blogs/index.html" },
+          { "@type": "ListItem", "position": 3, "name": "Docker, Kubernetes & Terraform", "item": "https://defaultserver.github.io/skillNXT/Blogs/docker-kubernetes-terraform-devops-basics.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KXQK53JQ" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div class="top-bar">
+    <div class="container top-bar-content">
+      <div>
+        <span class="top-bar-badge">SKILLNXT BLOG</span>
+        🚀 DevOps, Containers &amp; Infrastructure as Code
+      </div>
+      <div class="top-bar-contact">
+        <a href="tel:+919004547746" class="top-bar-link">+91 90045 47746</a>
+        <a href="index.html" class="top-bar-link">&larr; All Blogs</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="../index.html" class="brand-logo">
+        <img src="../Asset/LOGO.png" alt="SkillNXT Logo" class="logo-img">
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html" class="nav-link">Home</a></li>
+        <li><a href="../pages/Courses.html" class="nav-link">Courses</a></li>
+        <li><a href="../pages/Gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="../pages/policy.html" class="nav-link">Policy</a></li>
+        <li><a href="../pages/about-us.html" class="nav-link">About us</a></li>
+      </ul>
+      <div class="nav-cta-group">
+        <a href="tel:+919004547746" class="btn btn-outline btn-sm">Call Direct</a>
+        <a href="../pages/cloud-computing.html#enroll" class="btn btn-primary btn-sm">Book Sunday Demo</a>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Menu">
+          <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="blog-article-hero">
+    <div class="container">
+      <nav class="breadcrumb-nav">
+        <a href="../index.html" style="color: #94a3b8;">Home</a>
+        <span style="color: #64748b;">/</span>
+        <a href="index.html" style="color: #94a3b8;">Blogs</a>
+        <span style="color: #64748b;">/</span>
+        <a href="index.html?category=cloud-computing" style="color: #c084fc;">Cloud Computing</a>
+      </nav>
+      <span class="blog-cat-badge cat-cc">Cloud Computing</span>
+      <h1 class="blog-article-title">From Cloud Basics to DevOps: Understanding Docker, Kubernetes &amp; Terraform</h1>
+      <div class="blog-article-meta">
+        <span>By SkillNXT Editorial</span>
+        <span>⏱ 6 min read</span>
+        <span>Updated for 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="blog-article-layout">
+      <article class="blog-article-content">
+        <p>
+          Spinning up virtual servers manually in a cloud console works for small tests—but modern engineering teams
+          deploy hundreds of updates safely every week. That automation is powered by three core DevOps tools:
+          <strong>Docker</strong>, <strong>Kubernetes</strong>, and <strong>Terraform</strong>.
+        </p>
+
+        <h2>1. Docker: Package Once, Run Anywhere</h2>
+        <p>
+          Have you ever heard a developer say, <em>"It works on my laptop!"</em>? Docker solves that problem by packaging
+          an application along with its exact runtime, libraries, and dependencies inside a lightweight
+          <strong>container</strong>. Whether it runs on your laptop, an AWS EC2 instance, or an Azure VM, it behaves
+          identically.
+        </p>
+
+        <h2>2. Kubernetes: Manage Containers at Scale</h2>
+        <p>
+          Running 2 containers manually is easy; running 200 containers across multiple servers with zero-downtime
+          updates and auto-healing is where <strong>Kubernetes</strong> comes in. It restarts crashed containers,
+          distributes traffic, and scales pods automatically when traffic spikes.
+        </p>
+
+        <h2>3. Terraform: Infrastructure as Code (IaC)</h2>
+        <p>
+          Instead of clicking 50 buttons in the AWS or Azure dashboard to set up networks, subnets, security groups, and
+          databases, <strong>Terraform</strong> lets you write clean configuration files (<code>.tf</code>) that build
+          and version-control your entire cloud environment in minutes.
+        </p>
+
+        <div class="blog-callout">
+          <strong>Career Tip:</strong> Combine core AWS &amp; Azure administration with Docker, Kubernetes, Terraform,
+          and GitHub Actions CI/CD to qualify for high-growth <strong>Cloud &amp; DevOps Engineer</strong> roles.
+        </div>
+
+        <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--clr-border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+          <a href="index.html" class="btn btn-outline btn-sm">&larr; Back to Blog Menu</a>
+          <a href="../pages/cloud-computing.html" class="btn btn-primary btn-sm">See Full Cloud &amp; DevOps Syllabus &rarr;</a>
+        </div>
+      </article>
+
+      <aside class="blog-sidebar">
+        <div class="blog-sidebar-card blog-cta-box">
+          <h4>Master Cloud &amp; DevOps Labs</h4>
+          <p>Get 100% hands-on practice with AWS, Azure, Docker, Kubernetes &amp; Terraform every Sunday.</p>
+          <a href="../pages/cloud-computing.html#enroll" class="btn btn-primary btn-full btn-sm">Reserve Sunday Demo Seat &rarr;</a>
+        </div>
+
+        <div class="blog-sidebar-card">
+          <h4>Blog Categories</h4>
+          <ul class="blog-category-list">
+            <li><a href="index.html"><span>All Blogs</span><span>&rarr;</span></a></li>
+            <li><a href="index.html?category=digital-marketing"><span>Digital Marketing</span><span>&rarr;</span></a></li>
+            <li><a href="index.html?category=data-analytics"><span>Data Analytics</span><span>&rarr;</span></a></li>
+            <li><a href="index.html?category=cloud-computing"><span>Cloud Computing</span><span>&rarr;</span></a></li>
+            <li><a href="index.html?category=financial-courses"><span>Financial Courses</span><span>&rarr;</span></a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="blog-related-section">
+    <div class="container">
+      <h3 style="margin-bottom: 1.5rem; color: var(--clr-navy-900);">More in Cloud Computing</h3>
+      <div class="blog-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+        <article class="blog-card">
+          <div class="blog-card-top-bar bar-cc"></div>
+          <div class="blog-card-body">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge cat-cc">Cloud Computing</span>
+              <span>9 min read</span>
+            </div>
+            <h3 class="blog-card-title">
+              <a href="cloud-computing-online-course-2027.html">Cloud Computing Online Course 2027: Future-Proof Skills, AI-Native Training &amp; Certifications</a>
+            </h3>
+            <div class="blog-card-footer">
+              <span class="blog-date">SkillNXT Editorial</span>
+              <a href="cloud-computing-online-course-2027.html" class="blog-read-link">Read Article &rarr;</a>
+            </div>
+          </div>
+        </article>
+        <article class="blog-card">
+          <div class="blog-card-top-bar bar-cc"></div>
+          <div class="blog-card-body">
+            <div class="blog-card-meta">
+              <span class="blog-cat-badge cat-cc">Cloud Computing</span>
+              <span>6 min read</span>
+            </div>
+            <h3 class="blog-card-title">
+              <a href="aws-vs-azure-cloud-career-guide.html">AWS vs Microsoft Azure: Which Cloud Platform Should Beginners Learn First?</a>
+            </h3>
+            <div class="blog-card-footer">
+              <span class="blog-date">SkillNXT Editorial</span>
+              <a href="aws-vs-azure-cloud-career-guide.html" class="blog-read-link">Read Article &rarr;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="../Asset/LOGO.png" alt="SkillNXT Logo" class="logo-img">
+          <p>Practical, market-aligned certification training in Digital Marketing, Data Analytics, Cloud Computing, and
+            Financial Courses.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../pages/Courses.html">All Courses</a></li>
+            <li><a href="../pages/about-us.html">About Us</a></li>
+            <li><a href="index.html">Blogs</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Blog Categories</h4>
+          <ul class="footer-links">
+            <li><a href="index.html?category=digital-marketing">Digital Marketing</a></li>
+            <li><a href="index.html?category=data-analytics">Data Analytics</a></li>
+            <li><a href="index.html?category=cloud-computing">Cloud Computing</a></li>
+            <li><a href="index.html?category=financial-courses">Financial Courses</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact &amp; Campus</h4>
+          <p style="margin-bottom: 0.5rem;">📍 Nerul &amp; Vashi, Navi Mumbai</p>
+          <p>📞 +91 90045 47746</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 SkillNXT. All Rights Reserved.</p>
+        <div>
+          <a href="../pages/policy.html" style="margin-right: 1rem;">Privacy Policy</a>
+          <a href="../pages/policy.html">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+
+</html>
