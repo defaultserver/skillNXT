@@ -693,7 +693,141 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   /* ------------------------------------------------------------------------
-     4. FAQ Accordion Toggle Logic
+     4. Upcoming Batches & Trial Schedule
+     ------------------------------------------------------------------------ */
+  const batchesTableBody = document.getElementById('batchesTableBody');
+
+  if (batchesTableBody) {
+    const batchesApiUrl = 'https://script.google.com/macros/s/AKfycbyUg9EI9M0r7TK-12ZDWQ5zOeV5XtmrRUfCSGzv6gF8C2MUbbSaJaBL5eeUhvz0W_Ci/exec';
+    const batchFields = ['Course Name', 'Batch Type', 'Timing', 'Start Date / Trial', 'Mode', 'Status'];
+
+    const normalizeBatch = batch => {
+      const normalizedKeys = {};
+      Object.keys(batch).forEach(key => {
+        normalizedKeys[String(key).trim().toUpperCase()] = batch[key];
+      });
+
+      const getValue = (...keys) => {
+        for (let index = 0; index < keys.length; index += 1) {
+          const value = normalizedKeys[keys[index].trim().toUpperCase()];
+          if (value != null && String(value).trim()) {
+            return String(value).trim();
+          }
+        }
+        return '';
+      };
+
+      return {
+        'Course Name': getValue('Course Name'),
+        'Batch Type': getValue('Batch Type'),
+        'Timing': getValue('Timing'),
+        'Start Date / Trial': getValue('Start Date / Trial', 'Start Date / Trial | Mode'),
+        'Mode': getValue('Mode') || '—',
+        'Status': getValue('Status') || 'Active'
+      };
+    };
+
+    const showBatchesMessage = message => {
+      const row = document.createElement('tr');
+      const cell = document.createElement('td');
+      cell.className = 'batches-table-message';
+      cell.colSpan = 7;
+      cell.textContent = message;
+      row.appendChild(cell);
+      batchesTableBody.textContent = '';
+      batchesTableBody.appendChild(row);
+    };
+
+    const getBatchStatusClass = status => {
+      const normalizedStatus = status.trim().toLowerCase();
+      if (normalizedStatus === 'open' || normalizedStatus === 'available' || normalizedStatus === 'active') {
+        return 'batch-status-open';
+      }
+      if (normalizedStatus.includes('filling fast')) {
+        return 'batch-status-filling';
+      }
+      if (normalizedStatus === 'full') {
+        return 'batch-status-full';
+      }
+      return 'batch-status-neutral';
+    };
+
+    const renderBatches = rows => {
+      if (rows.length === 0) {
+        showBatchesMessage('No upcoming batches are listed right now. Please contact us to ask about the next schedule.');
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+      rows.forEach(batch => {
+        if (!batch || typeof batch !== 'object' || Array.isArray(batch)) {
+          throw new Error('Batch schedule contains a record that is not an object');
+        }
+
+        const row = document.createElement('tr');
+        const normalizedBatch = normalizeBatch(batch);
+        const values = batchFields.map(field => normalizedBatch[field]);
+
+        values.slice(0, 5).forEach(value => {
+          const cell = document.createElement('td');
+          cell.textContent = value || '—';
+          row.appendChild(cell);
+        });
+
+        const statusCell = document.createElement('td');
+        const statusBadge = document.createElement('span');
+        statusBadge.className = `batch-status ${getBatchStatusClass(values[5])}`;
+        statusBadge.textContent = values[5] || '—';
+        statusCell.appendChild(statusBadge);
+        row.appendChild(statusCell);
+
+        const actionCell = document.createElement('td');
+        const bookingLink = document.createElement('a');
+        const message = `Hello SkillNXT! I would like to book a trial for ${values[0] || 'an upcoming batch'}.`;
+        bookingLink.className = 'batch-book-button';
+        bookingLink.href = `https://wa.me/919004547746?text=${encodeURIComponent(message)}`;
+        bookingLink.target = '_blank';
+        bookingLink.rel = 'noopener noreferrer';
+        bookingLink.textContent = 'Book Trial';
+        actionCell.appendChild(bookingLink);
+        row.appendChild(actionCell);
+
+        fragment.appendChild(row);
+      });
+
+      batchesTableBody.textContent = '';
+      batchesTableBody.appendChild(fragment);
+    };
+
+    fetch(`${batchesApiUrl}?t=${Date.now()}`)
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`Batch schedule request failed with status ${response.status}`);
+        }
+        return response.json();
+      })
+      .then(data => {
+        let rows = Array.isArray(data) ? data : null;
+        if (!rows && data && typeof data === 'object') {
+          rows = Array.isArray(data.batches) ? data.batches
+            : Array.isArray(data.data) ? data.data
+              : Array.isArray(data.records) ? data.records
+                : batchFields.some(field => Object.prototype.hasOwnProperty.call(data, field)) ? [data]
+                  : null;
+        }
+        if (!Array.isArray(rows)) {
+          throw new Error('Batch schedule response did not contain a list of batches');
+        }
+        renderBatches(rows);
+      })
+      .catch(error => {
+        console.error('Unable to load the upcoming batch schedule:', error);
+        showBatchesMessage('We couldn’t load the batch schedule. Please contact us to check the latest availability.');
+      });
+  }
+
+  /* ------------------------------------------------------------------------
+     5. FAQ Accordion Toggle Logic
      ------------------------------------------------------------------------ */
   const faqHeaders = document.querySelectorAll('.faq-header');
 
@@ -712,7 +846,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ------------------------------------------------------------------------
-     5. Mobile Menu Toggle
+     6. Mobile Menu Toggle
      ------------------------------------------------------------------------ */
   const mobileMenuToggle = document.getElementById('mobileMenuToggle');
   const navLinks = document.getElementById('navLinks');
@@ -731,7 +865,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ------------------------------------------------------------------------
-     6. Smooth Scroll Helper
+     7. Smooth Scroll Helper
      ------------------------------------------------------------------------ */
   window.scrollToSection = function (sectionId) {
     const target = document.getElementById(sectionId);
@@ -741,7 +875,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   /* ------------------------------------------------------------------------
-     7. Toast Notification System
+     8. Toast Notification System
      ------------------------------------------------------------------------ */
   function showToast(message, type = 'success') {
     let container = document.querySelector('.toast-container');

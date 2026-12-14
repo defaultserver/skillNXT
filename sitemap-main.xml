@@ -162,4 +162,22 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://defaultserver.github.io/skillNXT/Blogs/jobs-salary-after-advanced-excel-course.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://defaultserver.github.io/skillNXT/Blogs/jobs-salary-after-cloud-computing-course.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://defaultserver.github.io/skillNXT/Blogs/jobs-salary-after-digital-marketing-course.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
 </urlset>

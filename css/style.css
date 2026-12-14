@@ -1112,7 +1112,7 @@ button, input, select, textarea {
   color: var(--clr-navy-900);
 }
 
-/* 11. FAQ Accordion */
+/* 12. FAQ Accordion */
 .faq-section {
   padding: 5rem 0;
   background-color: #ffffff;
@@ -1181,7 +1181,134 @@ button, input, select, textarea {
   font-size: 0.95rem;
 }
 
-/* 12. Footer */
+/* 11. Upcoming Batches & Trial Schedule */
+.batches-section {
+  padding: 5rem 0;
+  background-color: var(--clr-slate-100);
+}
+
+.batches-table-container {
+  margin-top: 2rem;
+  padding: 0.5rem;
+  background-color: var(--clr-card-bg);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.batches-table-scroll {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  -webkit-overflow-scrolling: touch;
+}
+
+.batches-table {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+.batches-table th,
+.batches-table td {
+  padding: 1rem 1.1rem;
+  border-bottom: 1px solid var(--clr-border);
+  vertical-align: middle;
+}
+
+.batches-table th {
+  background-color: var(--clr-navy-900);
+  color: var(--clr-text-light);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.batches-table th:first-child {
+  border-top-left-radius: var(--radius-sm);
+}
+
+.batches-table th:last-child {
+  border-top-right-radius: var(--radius-sm);
+}
+
+.batches-table td {
+  color: var(--clr-slate-600);
+  font-size: 0.92rem;
+}
+
+.batches-table tbody tr {
+  transition: background-color var(--transition-fast);
+}
+
+.batches-table tbody tr:hover {
+  background-color: var(--clr-slate-100);
+}
+
+.batches-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.batches-table-message {
+  height: 5rem;
+  color: var(--clr-slate-600);
+  text-align: center;
+}
+
+.batch-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.batch-status-open {
+  background-color: var(--clr-accent-emerald-light);
+  color: var(--clr-accent-emerald-hover);
+}
+
+.batch-status-filling {
+  background-color: var(--clr-accent-amber-light);
+  color: #92400e;
+}
+
+.batch-status-full {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.batch-status-neutral {
+  background-color: var(--clr-slate-50);
+  color: var(--clr-slate-600);
+}
+
+.batches-table .batch-book-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--clr-accent-emerald);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.batches-table .batch-book-button:hover {
+  background-color: var(--clr-accent-emerald-hover);
+  transform: translateY(-1px);
+}
+
+/* 13. Footer */
 .site-footer {
   background-color: var(--clr-navy-900);
   color: #94a3b8;
@@ -1683,6 +1810,7 @@ button, input, select, textarea {
   .courses-section,
   .why-us-section,
   .testimonials-section,
+  .batches-section,
   .faq-section {
     padding: 3.5rem 0;
   }
